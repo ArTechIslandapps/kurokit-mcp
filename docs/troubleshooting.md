@@ -16,7 +16,7 @@ If you added KuroKit from a marketplace, remove it and add it again, then sign i
 
 ## My app is Meta Muse or OpenAI dots
 
-Those apps do not document a generic custom MCP URL flow. Muse connectors go through the Muse Connector Platform, and dots uses installed plugins. KuroKit is not listed in either directory yet. Use Claude, Cursor, ChatGPT/Codex, Grok/Grok Bot, or the KuroKit dashboard instead. See the [client support matrix](client-support.md).
+Meta Muse connects by telling it in chat: "connect this mcp server: https://mcp.kurokit.com/mcp" (tested working). OpenAI dots uses installed plugins and has no documented custom MCP URL; KuroKit is not a published plugin, so use Claude, Cursor, ChatGPT/Codex, Grok/Grok Bot, or Meta Muse instead. See the [client support matrix](client-support.md).
 
 ## The app says "not in the MCP catalog"
 

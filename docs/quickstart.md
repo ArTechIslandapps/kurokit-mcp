@@ -60,7 +60,7 @@ Add a custom remote MCP server:
 
 Some apps call this "Add custom", "Add remote server", or "Manual configuration". Use the JSON or YAML examples in [examples](../examples/) if the app asks for a config file.
 
-Grok and Grok Bot accept a custom remote MCP server; see [Grok / Grok Bot](connect-grok-bot.md). Meta Muse and OpenAI dots use their own connector or plugin directories, and KuroKit is not listed there yet. Check the [client support matrix](client-support.md).
+Grok and Grok Bot accept a custom remote MCP server; see [Grok / Grok Bot](connect-grok-bot.md). Meta Muse connects by telling it in chat to connect this mcp server: https://mcp.kurokit.com/mcp. OpenAI dots uses plugins and KuroKit is not published there yet. Check the [client support matrix](client-support.md).
 
 Do not open `https://kurokit.com/oauth/authorize` by itself. It only works when the MCP app opens it with `?client_id=` in the address bar.
 

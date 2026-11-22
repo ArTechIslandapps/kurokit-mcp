@@ -14,7 +14,7 @@ No. KuroKit hosts it at `https://mcp.kurokit.com/mcp`.
 
 ## Which AI apps can connect?
 
-Claude, Cursor, ChatGPT/Codex, and Grok/Grok Bot can use the direct MCP setup. Meta Muse and OpenAI dots use their own connector or plugin directories, and KuroKit is not listed there yet. See the [client support matrix](client-support.md).
+Claude, Cursor, ChatGPT/Codex, Grok/Grok Bot, and Meta Muse can use the direct MCP setup (Meta Muse by telling it in chat to connect this mcp server: https://mcp.kurokit.com/mcp). OpenAI dots uses plugins and KuroKit is not published there yet. See the [client support matrix](client-support.md).
 
 ## Do I need the browser extension?
 

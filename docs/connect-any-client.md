@@ -1,6 +1,6 @@
 # Connect any MCP client
 
-Use this page if your app is not Claude, Cursor, ChatGPT/Codex, or Grok/Grok Bot, or if KuroKit is not in the app's connector store. For Meta Muse and OpenAI dots, check the [client support matrix](client-support.md) first; those apps use their own connector or plugin directories.
+Use this page if your app is not Claude, Cursor, ChatGPT/Codex, Grok/Grok Bot, or Meta Muse, or if KuroKit is not in the app's connector store. Meta Muse connects by telling it in chat to connect this mcp server: https://mcp.kurokit.com/mcp. For OpenAI dots, check the [client support matrix](client-support.md) first; dots uses installed plugins and has no custom MCP URL.
 
 ## 1. Check the app's store first
 

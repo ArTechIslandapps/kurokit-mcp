@@ -46,7 +46,7 @@ Client-specific notes:
 - [Grok / Grok Bot](docs/connect-grok-bot.md)
 - [Another MCP client](docs/connect-any-client.md)
 
-Meta Muse and OpenAI dots use their own connector or plugin directories. KuroKit is not listed there yet. See the [client support matrix](docs/client-support.md) before promising a setup path for those apps.
+Meta Muse connects by telling it in chat to connect this mcp server: https://mcp.kurokit.com/mcp (tested working). OpenAI dots uses plugins and has no documented custom MCP URL; KuroKit is not a published plugin. See the [client support matrix](docs/client-support.md).
 
 ## Send changes to a workflow
 

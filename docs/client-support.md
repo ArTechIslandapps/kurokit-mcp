@@ -10,17 +10,15 @@ KuroKit exposes one hosted remote MCP endpoint. Several AI apps can add it direc
 | Cursor | MCP marketplace or custom remote MCP | Use the direct setup | [Cursor](connect-cursor.md) |
 | ChatGPT / Codex | Connectors or custom remote MCP, where available | Use the direct setup | [ChatGPT / Codex](connect-chatgpt.md) |
 | Grok / Grok Bot | Custom remote MCP connector | Supported by Grok and Grok Bot; KuroKit is not in a Grok catalog, so add it as a custom server | [Grok / Grok Bot](connect-grok-bot.md) |
-| Meta Muse | MCP connectors through the Muse Connector Platform; approved connectors appear in Settings > Connectors | KuroKit is not a reviewed Muse connector and has no documented self-serve MCP URL | See the Muse note below |
+| Meta Muse | MCP connectors (Muse Connector Platform) or a direct "connect this mcp server: <URL>" instruction in chat | Works via the direct MCP URL (tested) | See the Muse note below |
 | OpenAI dots | Plugins installed for the ChatGPT account; a plugin can include an MCP server | KuroKit is not a published plugin and dots has no documented custom MCP URL | See the dots note below |
 | Another MCP client | Custom remote MCP | Use the endpoint and OAuth or a token | [Any MCP client](connect-any-client.md) |
 
 ## Meta Muse
 
-Meta documents MCP connectors for Muse, but public connectors go through the Muse Connector Platform review process. Approved connectors are discoverable in Muse under **Settings > Connectors**.
+Meta Muse connects by telling it in chat: "connect this mcp server: https://mcp.kurokit.com/mcp" — tested working. No separate setup is required.
 
-Muse can also create a Custom Connector when a service is not in its list. Meta says it does not review custom connectors, and that flow can ask for API information rather than a plain MCP URL. Do not assume that pasting a URL is enough, and do not paste a KuroKit token into a Muse chat.
-
-KuroKit is not a reviewed Muse connector today. Use another client until KuroKit is available there or Meta documents a self-serve custom MCP flow.
+The Muse Connector Platform directory is a separate path for making KuroKit discoverable under **Settings > Connectors**; it is not required for a direct connection. Do not paste a KuroKit token into a Muse chat.
 
 Sources:
 

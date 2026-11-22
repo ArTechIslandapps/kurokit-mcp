@@ -39,7 +39,7 @@ RSS and official-API watches do not need the extension. Webpage watches need the
 - Another client: docs/connect-any-client.md
 - Support matrix: docs/client-support.md
 
-Grok and Grok Bot accept a custom remote MCP server. Meta Muse supports MCP through its Connector Platform, but KuroKit is not a reviewed Muse connector. OpenAI dots uses plugins, and KuroKit is not a published plugin. Do not claim KuroKit is listed in the Muse or dots directories, and do not tell users that a direct custom MCP URL works in dots.
+Grok and Grok Bot accept a custom remote MCP server. Meta Muse connects by telling it in chat "connect this mcp server: https://mcp.kurokit.com/mcp" (tested working). OpenAI dots uses plugins and KuroKit is not a published plugin, so do not tell users a direct custom MCP URL works in dots.
 
 ## Workflow automation (push)
 
