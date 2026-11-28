@@ -30,6 +30,17 @@ Do not tell the user to open https://kurokit.com/oauth/authorize. It only works 
 
 RSS and official-API watches do not need the extension. Webpage watches need the extension because MCP cannot use the user's browser session.
 
+## Rank / list position (Beta)
+
+KuroKit can watch where a target appears in a repeated list: search results, marketplace listings, or post feeds. Use `watchMode: "sequence"` with `sequenceConfig.target` (a keyword, URL, domain, or item name/ID).
+
+- The first check is a baseline; later moves can notify.
+- Position includes ads; `topN` defaults to 20 (max 100).
+- Dashboard pickers can click any item and find the list automatically. For MCP, pass a selector that targets the list container, or use `requestSelectorPick`.
+- For JS, login, or bot-blocked pages, use `renderMode: "live_tab"`.
+
+For multi-keyword or multi-location SEO dashboards, keyword research, backlinks, or site audits, pair KuroKit with an SEO suite.
+
 ## Client notes
 
 - Claude: docs/connect-claude.md
