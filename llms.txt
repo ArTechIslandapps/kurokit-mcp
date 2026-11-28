@@ -39,6 +39,7 @@ KuroKit can watch where a target appears in a repeated list: search results, mar
 - `notifyOn` defaults to `any_move`; choose `move_by` with `moveThreshold` when a large list needs less noise.
 - Dashboard pickers can click any item and find the list automatically. For MCP, pass a selector that targets the list container, or use `requestSelectorPick`.
 - If you used `requestSelectorPick`, pass its `pickMode` to `createMonitor.pickMode` so the Dashboard locks the rule the human actually picked.
+- `getSelectorPickResult` returns `sequenceAnchor` (the clicked item) and `sequenceItems` (the list preview) for Rank; use them to choose `sequenceConfig.target`.
 - For JS, login, or bot-blocked pages, use `renderMode: "live_tab"`.
 
 For multi-keyword or multi-location SEO dashboards, keyword research, backlinks, or site audits, pair KuroKit with an SEO suite.
