@@ -36,6 +36,7 @@ KuroKit can watch where a target appears in a repeated list: search results, mar
 
 - The first check is a baseline; later moves can notify.
 - Position includes ads; `topN` defaults to 20 (max 100).
+- `notifyOn` defaults to `any_move`; choose `move_by` with `moveThreshold` when a large list needs less noise.
 - Dashboard pickers can click any item and find the list automatically. For MCP, pass a selector that targets the list container, or use `requestSelectorPick`.
 - If you used `requestSelectorPick`, pass its `pickMode` to `createMonitor.pickMode` so the Dashboard locks the rule the human actually picked.
 - For JS, login, or bot-blocked pages, use `renderMode: "live_tab"`.
