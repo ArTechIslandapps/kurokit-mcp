@@ -44,6 +44,19 @@ KuroKit can watch where a target appears in a repeated list: search results, mar
 
 For multi-keyword or multi-location SEO dashboards, keyword research, backlinks, or site audits, pair KuroKit with an SEO suite.
 
+## Watchlists (research)
+
+Watchlists group monitors by company, topic, product, person, or a custom subject. Membership is many-to-many: one monitor can be in several watchlists.
+
+- Watchlists are research collections, not notification groups. groupNo (1-5) and per-monitor channels remain the delivery layer.
+- Tools: listWatchlists, createWatchlist, updateWatchlist, setWatchlistMonitors.
+- Use getEvents({ watchlistId }) for the topic timeline.
+- updateWatchlist({ markReviewed: true }) sets last_reviewed_at; later events are New.
+- The manual Dashboard brief is not an MCP tool and never sends a notification. Use your own model over getEvents for a summary.
+- Only live monitors can be added; saved monitors must be restored first.
+
+Guide: https://kurokit.com/answers/organize-monitors-into-watchlists
+
 ## Client notes
 
 - Claude: docs/connect-claude.md
