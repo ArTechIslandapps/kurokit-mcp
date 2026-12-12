@@ -52,7 +52,7 @@ That is normal. The first check saves a snapshot. The second check can find a ch
 
 ## The monitor limit is full
 
-The free plan includes one active monitor. Delete an old monitor or move it to the Saved shelf, then try again. See https://kurokit.com/pricing for current limits.
+Your plan's live-monitor limit is full. Delete an old monitor or move it to the Saved shelf, then try again. See https://kurokit.com/pricing for current limits.
 
 ## A page needs a login
 

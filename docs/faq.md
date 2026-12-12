@@ -24,7 +24,7 @@ The extension is what opens web pages for KuroKit. It also lets KuroKit use the 
 
 ## Does the free plan expire?
 
-No. The free plan includes one active monitor. See https://kurokit.com/pricing for current limits.
+No. Free plan limits are live; check https://kurokit.com/pricing or call listPlans/getAccount.
 
 ## Can I watch pages that require a login?
 

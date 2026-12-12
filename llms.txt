@@ -28,7 +28,7 @@ Do not tell the user to open https://kurokit.com/oauth/authorize. It only works 
 4. Call listMonitors to check the connection.
 5. Create a monitor for the user's page, RSS feed, or official API.
 
-RSS and official-API watches do not need the extension. Webpage watches need the extension because MCP cannot use the user's browser session.
+RSS and official-API watches do not need the extension. All webpage watches need the extension, including public pages, because MCP cannot use the user's browser session. The server may fetch a public page once to suggest a selector, but ongoing checks run through the extension.
 
 ## Rank / list position (Beta)
 
@@ -50,7 +50,7 @@ Watchlists group monitors by company, topic, product, person, or a custom subjec
 
 - Watchlists are research collections, not notification groups. groupNo (1-5) and per-monitor channels remain the delivery layer.
 - Tools: listWatchlists, createWatchlist, updateWatchlist, setWatchlistMonitors, createTopic, getTopicSummary.
-- createTopic creates a topic watchlist plus one monitor per source in one call. Use it for 'create a topic for AI chips' or 'track this company across news, filings, and product pages.' It supports page, RSS, and official_api sources; page sources need a selector or coverage='whole'; New result needs a selected result-list area. overLimitMode='draft' saves extras on the Saved shelf; watchlistMode='append' adds to an existing topic.
+- createTopic creates a topic watchlist plus one monitor per source in one call. Use it for 'create a topic for AI chips' or 'track this company across news, filings, and product pages.' It supports page, RSS, and official_api sources; page sources need a selector or coverage='whole'; a New result monitor needs a selected result-list container (not the whole page). overLimitMode='draft' saves extras on the Saved shelf; watchlistMode='append' adds to an existing topic.
 - getTopicSummary returns topic metadata, live monitor health, saved/draft members, recent events, status counts, and aggregated keywordCounts. It is raw aggregation, not a generated brief.
 - Use getEvents({ watchlistId }) for the topic timeline.
 - updateWatchlist({ markReviewed: true }) sets last_reviewed_at; later events are New.
@@ -60,10 +60,14 @@ Watchlists group monitors by company, topic, product, person, or a custom subjec
 
 Guide: https://kurokit.com/answers/organize-monitors-into-watchlists
 
+## Social sources
+
+Specific public social pages, groups, forums, and comment lists can be watched as `css_scrape` targets when the user can access them and the platform exposes a stable list/region. All webpage checks use the extension; login/JS/SPA pages need `live_tab` and an open browser. `new_item` emits one event per newly-appeared item and keeps a bounded set of recently seen item IDs; list extraction is bounded per check. This is not a platform-wide firehose and does not guarantee complete coverage or a specific daily volume.
+
 ## Boundaries
 
 - Sources are user-supplied. KuroKit is not a crawler or source-discovery engine.
-- Specific public pages, RSS, official APIs, and logged-in pages via the extension are supported. KuroKit is not a network-wide social listening platform and does not provide sentiment, share of voice, reach, influencer ranking, or coordinated-behavior detection.
+- Specific public pages, RSS, official APIs, and logged-in pages via the extension are supported. A specific public social page, group, forum, or comment list is a css_scrape target when the user can access it and the platform exposes a stable list/region; all webpage checks use the extension, and login/JS pages need live_tab with the browser open. This is not a platform-wide social listening feed and does not guarantee complete coverage. KuroKit does not provide sentiment, share of voice, reach, influencer ranking, or coordinated-behavior detection.
 - Rank / list position is a single SERP or list watch, in Beta. It is not a multi-keyword, multi-location SEO rank tracker.
 - Login-page monitoring needs the extension, permission, and a valid user session; MFA, cookie expiry, site terms, and anti-bot controls can interrupt checks.
 - Topic does not add topic-level notifications or a scheduled digest. Delivery stays on each monitor and group.
@@ -94,7 +98,7 @@ For n8n, Make, Zapier, or your own service, use a webhook. Add `webhook` to noti
 
 ## Plans
 
-The free plan includes one active monitor and does not expire. Current prices and limits come from https://kurokit.com/pricing. Do not invent plan numbers.
+The free plan does not expire. Current prices and limits come from https://kurokit.com/pricing and listPlans/getAccount. Do not invent plan numbers.
 
 ## License
 

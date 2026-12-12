@@ -60,7 +60,7 @@ MCP `getEvents` is pull-only and needs no channel selection.
 - **RSS feeds** without the extension.
 - **Official APIs** without the extension.
 
-The free plan includes one active monitor. See https://kurokit.com/pricing for current limits.
+The free plan does not expire. See https://kurokit.com/pricing for current limits.
 
 ## Examples
 

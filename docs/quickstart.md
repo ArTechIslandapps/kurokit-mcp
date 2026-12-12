@@ -16,7 +16,7 @@ RSS and official-API watches do not need the extension.
 
 Sign up at https://kurokit.com/login and stay signed in.
 
-The free plan includes one active monitor and does not expire. See https://kurokit.com/pricing for current plan limits.
+The free plan does not expire. See https://kurokit.com/pricing for current plan limits.
 
 ## 2. Prepare the extension and a token
 
