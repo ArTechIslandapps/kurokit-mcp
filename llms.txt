@@ -49,13 +49,25 @@ For multi-keyword or multi-location SEO dashboards, keyword research, backlinks,
 Watchlists group monitors by company, topic, product, person, or a custom subject. Membership is many-to-many: one monitor can be in several watchlists.
 
 - Watchlists are research collections, not notification groups. groupNo (1-5) and per-monitor channels remain the delivery layer.
-- Tools: listWatchlists, createWatchlist, updateWatchlist, setWatchlistMonitors.
+- Tools: listWatchlists, createWatchlist, updateWatchlist, setWatchlistMonitors, createTopic, getTopicSummary.
+- createTopic creates a topic watchlist plus one monitor per source in one call. Use it for 'create a topic for AI chips' or 'track this company across news, filings, and product pages.' It supports page, RSS, and official_api sources; page sources need a selector or coverage='whole'; New result needs a selected result-list area. overLimitMode='draft' saves extras on the Saved shelf; watchlistMode='append' adds to an existing topic.
+- getTopicSummary returns topic metadata, live monitor health, saved/draft members, recent events, status counts, and aggregated keywordCounts. It is raw aggregation, not a generated brief.
 - Use getEvents({ watchlistId }) for the topic timeline.
 - updateWatchlist({ markReviewed: true }) sets last_reviewed_at; later events are New.
 - The manual Dashboard brief is not an MCP tool and never sends a notification. Use your own model over getEvents for a summary.
 - Only live monitors can be added; saved monitors must be restored first.
+- Saved and draft monitors do not run and are excluded from the Topic timeline until restored. Deleting a Topic removes only the watchlist; monitors remain.
 
 Guide: https://kurokit.com/answers/organize-monitors-into-watchlists
+
+## Boundaries
+
+- Sources are user-supplied. KuroKit is not a crawler or source-discovery engine.
+- Specific public pages, RSS, official APIs, and logged-in pages via the extension are supported. KuroKit is not a network-wide social listening platform and does not provide sentiment, share of voice, reach, influencer ranking, or coordinated-behavior detection.
+- Rank / list position is a single SERP or list watch, in Beta. It is not a multi-keyword, multi-location SEO rank tracker.
+- Login-page monitoring needs the extension, permission, and a valid user session; MFA, cookie expiry, site terms, and anti-bot controls can interrupt checks.
+- Topic does not add topic-level notifications or a scheduled digest. Delivery stays on each monitor and group.
+- Plan limits and MCP call allowances are live. Use listPlans and getAccount; do not hardcode them.
 
 ## Client notes
 
