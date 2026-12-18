@@ -34,7 +34,7 @@ If KuroKit is not listed, add a custom remote MCP server:
 - URL: `https://mcp.kurokit.com/mcp`
 - Authentication: `Authorization: Bearer <your KuroKit token>`
 
-Create the token at https://kurokit.com/dashboard/mcp. Paste it into the app's MCP settings, not into the chat.
+Create the token at https://kurokit.com/dashboard/mcp. Paste it into the app's MCP settings, not into the chat. You can create a full-access token or a read-only token (scope `mcp:read`), which can call read tools such as `listMonitors`, `getEvents`, `getMonitorLogs`, and `testMonitorConfig` but cannot create, edit, check now, triage, batch, schedule, or delete. OAuth clients may request `scope=mcp:read`. Legacy tokens without a scope claim remain full access.  MCP is not unique to KuroKit: several change monitors also offer MCP or AI/API integrations; compare the monitor model, source support, and structured event output. Static read-only MCP prompts and resources are also available for workflow guidance.
 
 Most apps need either a token or an OAuth sign-in, not both. If the app opens a sign-in page with `?client_id=` in the address bar, approve it there. Do not open `https://kurokit.com/oauth/authorize` by itself; it only works when the MCP app opens it.
 
@@ -68,9 +68,18 @@ KuroKit may try a high-confidence selector rescue: the extension looks for a uni
 
 ### Data flow and privacy
 
-Page (`css_scrape`) checks run in your browser through the extension using the browser's existing session. Passwords and site session cookies stay in the browser and are not sent to KuroKit; the watched region's HTML/text and check metadata are sent to KuroKit. RSS, official API, and custom JSON sources are fetched by KuroKit's server; custom JSON (`user_api`) request credentials are stored server-side in a service-role-only table (no at-rest column encryption). Page checks require the browser running, the extension connected, and the site allowed; KuroKit does not silently switch webpage checks to server-side fetching. AI filtering and manual briefs may send the relevant changed text/diff and criteria to KuroKit's configured AI provider. See [SECURITY.md](SECURITY.md) for details.
+Page (`css_scrape`) checks run in your browser through the extension using the browser's existing session. Passwords and site session cookies stay in the browser and are not sent to KuroKit; the watched region's HTML/text and check metadata are sent to KuroKit. RSS, official API, and custom JSON sources are fetched by KuroKit's server; custom JSON (`user_api`) is Dashboard-only because request credentials must not pass through chat or MCP, and its credentials are stored server-side in a service-role-only table (no at-rest column encryption). RSS, official API, and `user_api` are server-fetched. Page checks require the browser running, the extension connected, and the site allowed; KuroKit does not silently switch webpage checks to server-side fetching. AI filtering, keyword synonym AI, manual briefs, and scheduled watchlist digest briefs may send the relevant changed text/diff and criteria to KuroKit's configured AI provider. CSV export is Dashboard-only; agents can pull events with `getEvents`/`getHistoricalDiff` and format them. See [SECURITY.md](SECURITY.md) for details.
 
-A Topic is a guided multi-source flow that creates a topic watchlist plus one monitor per source; MCP tools for it include `createTopic`, `getTopicSummary`, `listWatchlists`, and `getEvents({ watchlistId })`. It does not add topic-level notifications or a scheduled digest.
+A Topic is a guided multi-source flow that creates a topic watchlist plus one monitor per source; MCP tools for it include `createTopic`, `getTopicSummary`, `listWatchlists`, and `getEvents({ watchlistId })`. It does not add per-event topic notifications or a webhook digest. A scheduled watchlist digest is a separate opt-in periodic email/Telegram report (`scheduleWatchlistDigest`, history via `listWatchlistDigests`), not a notification group.
+
+## Checks, logs, events, and reports
+
+- `checkNow` triggers the Dashboard Check now path for one live monitor. Webpage checks queue for the browser extension (`queued_for_extension`); RSS, official API, and `user_api` sources fetch immediately when server-side.
+- `getMonitorLogs` returns a live monitor's health, nextStep guidance, period usage, recent monitor_logs, and counts. KuroKit does not store a row for every unchanged check.
+- `triageEvents` marks events seen/flagged/hidden (up to 100 ids). Hidden events are excluded from default `getEvents`/`getHistoricalDiff` unless `includeHidden=true`.
+- `batchMonitorAction` pauses, resumes, soft-deletes (Saved shelf), restores, or updates up to 50 monitors; `batchWatchlistAction` marks up to 50 watchlists reviewed or deletes watchlists (delete requires `confirm:true`; monitors remain live).
+- `testMonitorConfig` previews public page selectors without saving; own-login, `live_tab`, and `visual://` targets return `browser_required`. `updateMonitorSource` changes css_scrape URL/selectors/render options, rss feed URL, or official_api config without changing source_type; changing the target starts a fresh baseline. `user_api` stays Dashboard-only.
+- Color/state watch mode (`watchMode: "color"`) is available through MCP for css_scrape with a selector and `pickMode: "color"` or a `visual://` box; the Dashboard color picker is easiest for `visual://` coordinates.
 
 ## Examples
 
