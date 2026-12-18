@@ -62,6 +62,16 @@ MCP `getEvents` is pull-only and needs no channel selection.
 
 The free plan does not expire. See https://kurokit.com/pricing for current limits.
 
+### What happens when a page changes layout
+
+KuroKit may try a high-confidence selector rescue: the extension looks for a unique pick-time text anchor or a relaxed fragile selector, validates the candidate against every active monitor's rule, and accepts it only if the same candidate appears on two consecutive checks. Accepted rescue persists the new selector, silently re-seeds the baseline, and records a non-notifying "auto-repaired" event. Rejected or ambiguous candidates follow the normal selector-failed flow and ask you to re-select the watched area. `visual://` selectors are not auto-rescued.
+
+### Data flow and privacy
+
+Page (`css_scrape`) checks run in your browser through the extension using the browser's existing session. Passwords and site session cookies stay in the browser and are not sent to KuroKit; the watched region's HTML/text and check metadata are sent to KuroKit. RSS, official API, and custom JSON sources are fetched by KuroKit's server; custom JSON (`user_api`) request credentials are stored server-side in a service-role-only table (no at-rest column encryption). Page checks require the browser running, the extension connected, and the site allowed; KuroKit does not silently switch webpage checks to server-side fetching. AI filtering and manual briefs may send the relevant changed text/diff and criteria to KuroKit's configured AI provider. See [SECURITY.md](SECURITY.md) for details.
+
+A Topic is a guided multi-source flow that creates a topic watchlist plus one monitor per source; MCP tools for it include `createTopic`, `getTopicSummary`, `listWatchlists`, and `getEvents({ watchlistId })`. It does not add topic-level notifications or a scheduled digest.
+
 ## Examples
 
 The [examples](examples/) folder contains fallback custom-server configs:
