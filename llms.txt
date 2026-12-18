@@ -64,6 +64,18 @@ Guide: https://kurokit.com/answers/organize-monitors-into-watchlists
 
 Specific public social pages, groups, forums, and comment lists can be watched as `css_scrape` targets when the user can access them and the platform exposes a stable list/region. All webpage checks use the extension; login/JS/SPA pages need `live_tab` and an open browser. `new_item` emits one event per newly-appeared item and keeps a bounded set of recently seen item IDs; list extraction is bounded per check. This is not a platform-wide firehose and does not guarantee complete coverage or a specific daily volume.
 
+## Security and data flow
+
+- Webpage (`css_scrape`) checks run in the user's browser through the extension using the browser's existing session. Passwords and session cookies stay in the browser and are not sent to KuroKit; MCP cannot fetch with the user's browser session. The extension sends the watched region's HTML/text plus check metadata to KuroKit.
+- The browser must be running with the extension connected and the site allowed; a closed/asleep browser or revoked permission pauses page checks and can show stale/needs-attention status. KuroKit does not silently switch a webpage source to server-side fetching.
+- RSS, official API, and custom JSON (`user_api`) sources are fetched by the KuroKit server. `user_api` credentials are stored server-side in the service-role-only credential table (at-rest column encryption is not applied).
+- AI semantic/topic filtering and manual briefs send the relevant changed text/diff and criteria to KuroKit's configured AI provider; numeric checks and keyword checks without synonym AI do not call an LLM, while keyword synonym AI and topic AI may.
+- KuroKit stores events, diffs, hashes, sanitized baselines/state summaries and metadata - not full-page HTML archives or screenshot images.
+
+## Selector rescue
+
+When configured webpage selectors match zero elements, the extension may attempt a unique pick-time text anchor or a relaxed selector from known-fragile patterns. The server validates the candidate against every active monitor's rule and accepts it only after the same candidate appears on two consecutive checks. Accepted rescue persists the new selector, silently re-seeds the baseline, and records a non-notifying "auto-repaired" event. Rejected or ambiguous candidates follow the normal selector-failed flow and require re-selecting the area. `visual://` selectors are not auto-rescued.
+
 ## Boundaries
 
 - Sources are user-supplied. KuroKit is not a crawler or source-discovery engine.

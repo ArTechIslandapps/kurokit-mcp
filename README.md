@@ -97,7 +97,7 @@ More help: [Troubleshooting](docs/troubleshooting.md) and https://kurokit.com/do
 - Do not paste passwords, tokens, or card numbers into an AI chat.
 - Create and revoke tokens at https://kurokit.com/dashboard/mcp.
 - Approve payments only on KuroKit or Stripe pages.
-- See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+- See [SECURITY.md](SECURITY.md) for data-flow/credential details and vulnerability reporting.
 
 ## Documentation
 

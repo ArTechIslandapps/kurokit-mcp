@@ -52,6 +52,14 @@ MCP `getEvents` is pull-only and needs no channel selection.
 
 Open https://kurokit.com/dashboard. You can also ask your assistant to call `listMonitors`.
 
+## What happens if a page changes its layout?
+
+KuroKit may try to relocate a uniquely matched watched area after validating your monitor's rule. The same candidate must be seen on two consecutive checks before the new selector is accepted; accepted relocation silently rebuilds the baseline and records an "Auto-repaired" event without sending a content notification. If validation fails or the match is ambiguous, the monitor follows the normal selector-failed flow and asks you to re-select the watched area. `visual://` selectors are not auto-rescued.
+
+## Does KuroKit send my password or cookies to its server?
+
+No for webpage checks: the extension uses your browser's existing session and does not send site passwords or session cookies to KuroKit. It does send the watched region's HTML/text plus check metadata to KuroKit. RSS, official API, and custom JSON (`user_api`) sources are fetched by KuroKit's server; `user_api` request credentials are stored server-side in a service-role-only table (no at-rest column encryption). If you enable AI filtering or generate a manual brief, the relevant changed text/diff and criteria are sent to KuroKit's configured AI provider; numeric checks and keyword checks without synonym AI do not call an LLM.
+
 ## Where can I get help?
 
 - Setup guide: https://kurokit.com/docs/mcp
