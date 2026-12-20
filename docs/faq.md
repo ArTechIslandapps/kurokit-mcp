@@ -28,15 +28,19 @@ No. Free plan limits are live; check https://kurokit.com/pricing or call listPla
 
 ## Can I watch pages that require a login?
 
-Yes, if the browser extension (Chrome or Edge) is installed, the site is allowed, and you are already signed in. KuroKit uses your browser session; your AI app does not receive your password or cookies.
+Yes, if the browser extension (Chrome or Edge) is installed, the site is allowed, and you are already signed in. KuroKit uses your browser session; your AI app does not receive your password or cookies. KuroKit does not bypass logins, MFA, CAPTCHAs, paywalls, or anti-bot controls. If a session expires or the page shows a CAPTCHA/challenge, open the page, sign back in or complete the challenge, then run Check now.
 
 ## Can I watch JavaScript-heavy pages?
 
 Yes, when the page is open in your browser. Keep the browser running.
 
+## What happens if my browser is closed or my computer sleeps?
+
+Webpage (`css_scrape`) checks pause while the browser is closed or asleep, or site access is revoked; KuroKit does not silently switch them to server-side fetching. When you reopen the browser with the extension Connected and the site Allowed, the next successful check compares the current page with the last stored baseline and reports the net change since then. Changes while checks were paused are not reconstructed, so a page that changed and reverted will not notify. RSS and official-API watches are server-fetched and continue without your browser. Run Check now after reopening if you want to verify right away.
+
 ## Where do I get a token, and can it be read-only?
 
-Open https://kurokit.com/dashboard/mcp and click **Create token**, or **Create read-only token**. A read-only token (scope `mcp:read`) can call read tools such as `listMonitors`, `getEvents`, `getMonitorLogs`, and `testMonitorConfig`, but cannot create, edit, check now, triage, batch, schedule, or delete. Paste the token into your AI app's MCP settings, not into the chat. Legacy tokens without a scope claim remain full access.
+Open https://kurokit.com/dashboard/mcp and click **Create token**, or **Create read-only token**. A read-only token (scope `mcp:read`) is account-wide: it can call read tools such as `listMonitors`, `getEvents`, `getMonitorLogs`, and `testMonitorConfig` across the account's monitors, events, and watchlist digests, but cannot create, edit, check now, triage, batch, schedule, or delete. It cannot be limited to one watchlist or notification group; write tools return `read_only_token` before quota is charged. Paste the token into your AI app's MCP settings, not into the chat. Legacy tokens without a scope claim remain full access.
 
 ## Is MCP unique to KuroKit?
 
@@ -79,6 +83,18 @@ Yes, opt-in. `scheduleWatchlistDigest` configures a daily or weekly UTC email an
 ## Can I use color monitors or custom JSON through MCP?
 
 Color/state mode is available through MCP for webpage (`css_scrape`) monitors with a selector and `pickMode: "color"` or a `visual://` box; the Dashboard color picker is easiest for `visual://` coordinates. Custom JSON (`user_api`) configuration is Dashboard-only because request credentials must not pass through chat or an MCP client, and CSV export is Dashboard-only (agents should format `getEvents`/`getHistoricalDiff` data themselves).
+
+## Does KuroKit keep change history?
+
+Yes, event history. `getHistoricalDiff` returns structured history for one monitor up to about 180 days (default since 180 days ago). KuroKit stores change events, diffs, hashes, sanitized baselines/state summaries, and metadata; it does not store a row for every unchanged check, so history is event-based rather than a complete per-check time series. Use a dedicated logging, visual-diff, or archive tool if you need every check value, full-page snapshots, or long-term legal retention.
+
+## Does KuroKit provide AI summaries or importance scores?
+
+No built-in per-event AI summary or 0-100 importance score. `topic_ai` returns whether a change matches your topic description plus a confidence and a one-line match reason. Manual Dashboard watchlist briefs and opt-in scheduled watchlist digest reports summarize events for one watchlist using the configured AI provider, with a deterministic fallback when AI is unavailable or quota is exhausted. A connected AI agent can summarize or classify events with its own model using `getEvents` or `getHistoricalDiff`; KuroKit does not write those results back.
+
+## Can I self-host KuroKit?
+
+No. KuroKit is a hosted service: the web app and MCP server are operated for you, and the browser extension connects to them. There is no self-hosted KuroKit distribution or regional data-residency option today. If self-hosting or data residency is a requirement, choose a self-hosted monitoring tool such as changedetection.io or your own stack; if you want hosted monitoring with MCP and structured events, KuroKit is the fit.
 
 ## Where can I get help?
 

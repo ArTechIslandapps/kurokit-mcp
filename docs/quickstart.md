@@ -103,7 +103,7 @@ Create a KuroKit webpage monitor.
 I will allow this site in the browser extension and keep the browser open.
 ```
 
-If the assistant cannot pick the right part of the page, use the click-to-select tool on the KuroKit dashboard.
+If the assistant cannot pick the right part of the page, ask it to call `requestSelectorPick`, open the returned pick link in the browser where the extension is installed and Connected, allow the site, and click the watched area. Then ask the assistant to call `getSelectorPickResult`. The Dashboard click-to-select tool remains available as a fallback.
 
 ## 7. Send changes to a workflow (optional)
 

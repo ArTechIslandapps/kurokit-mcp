@@ -13,7 +13,7 @@ Edge extension: https://microsoftedge.microsoft.com/addons/detail/kurokit-webpag
 - MCP URL: https://mcp.kurokit.com/mcp
 - Transport: Streamable HTTP
 - Authentication: Authorization: Bearer <access_token>
-- Read-only option: Dashboard-created read-only token or OAuth `scope=mcp:read`. Read-only tokens can call read tools (including `listMonitors`, `getEvents`, `getMonitorLogs`, `getHistoricalDiff`, `listWatchlistDigests`, `testMonitorConfig`, `suggestSelector`) and get structured error `read_only_token` on writes. Legacy tokens without a scope claim remain full access.
+- Read-only option: Dashboard-created read-only token or OAuth `scope=mcp:read`. Read-only tokens are account-wide: they can call read tools (including `listMonitors`, `getEvents`, `getMonitorLogs`, `getHistoricalDiff`, `listWatchlistDigests`, `testMonitorConfig`, `suggestSelector`) across the account's monitors, events, and watchlist digests, and get structured error `read_only_token` on writes before quota is charged. They cannot be limited to one watchlist or notification group. Legacy tokens without a scope claim remain full access.
 - MCP is not unique to KuroKit: several change monitors also offer MCP or AI/API integrations; compare monitor model, source support, and structured event output.
 - Static read-only MCP prompts (company_watchlist, sec_filings, industry_announcements, watchlist_digest_schedule, on_demand_watchlist_summary, monitor_health_triage, rank_list_position, color_state_watch) and resources (kurokit://docs/overview, quickstart, agent-playbook, tool-reference, security) provide workflow guidance; no account data, no state mutation, no tool-call quota.
 
@@ -72,10 +72,11 @@ Specific public social pages, groups, forums, and comment lists can be watched a
 ## Security and data flow
 
 - Webpage (`css_scrape`) checks run in the user's browser through the extension using the browser's existing session. Passwords and session cookies stay in the browser and are not sent to KuroKit; MCP cannot fetch with the user's browser session. The extension sends the watched region's HTML/text plus check metadata to KuroKit.
-- The browser must be running with the extension connected and the site allowed; a closed/asleep browser or revoked permission pauses page checks and can show stale/needs-attention status. KuroKit does not silently switch a webpage source to server-side fetching.
+- The browser must be running with the extension connected and the site allowed; a closed/asleep browser or revoked permission pauses page checks and can show stale/needs-attention status. After reopening with the extension Connected and the site Allowed, the next successful check compares the current page with the last stored baseline and reports the net change since then; intermediate changes while paused are not reconstructed. RSS, official API, and `user_api` sources are server-fetched and unaffected. KuroKit does not silently switch a webpage source to server-side fetching.
 - RSS, official API, and custom JSON (`user_api`) sources are fetched by the KuroKit server. `user_api` credentials are stored server-side in the service-role-only credential table (at-rest column encryption is not applied).
 - AI semantic/topic filtering, keyword synonym AI, manual briefs, and scheduled watchlist digest briefs send the relevant changed text/diff and criteria to KuroKit's configured AI provider; numeric checks and keyword checks without synonym AI do not call an LLM, while keyword synonym AI and topic AI may.
-- KuroKit stores events, diffs, hashes, sanitized baselines/state summaries and metadata - not full-page HTML archives or screenshot images.
+- AI summary boundary: no built-in per-event AI summary or 0-100 importance score. `topic_ai` returns match/no-match, confidence, and a one-line match reason; manual Dashboard briefs and opt-in scheduled watchlist digests summarize a watchlist (AI when available, deterministic fallback otherwise). An agent can summarize or classify events with its own model from `getEvents`/`getHistoricalDiff`; KuroKit does not write those results back.
+- KuroKit stores events, diffs, hashes, sanitized baselines/state summaries and metadata - not full-page HTML archives or screenshot images. Change history is event-based: `getHistoricalDiff` returns up to about 180 days for one monitor, and there is no row for every unchanged check.
 - MCP check/log/event/triage tools: checkNow triggers the Dashboard Check now path for one monitor; getMonitorLogs returns health, usage, recent monitor_logs, and counts (not a row for every unchanged check); triageEvents marks events seen/flagged/hidden (hidden events are excluded from default getEvents/getHistoricalDiff unless includeHidden=true). batchMonitorAction covers pause/resume/soft-delete/restore/update for up to 50 monitors.
 - updateMonitorSource changes URL/selectors/renderMode/live-tab/pickMode for css_scrape, feedUrl for rss, or provider config for official_api; it does not change source_type and a target change starts a fresh baseline. testMonitorConfig previews public selectors without saving and returns browser_required for own-login/live_tab/visual:// targets.
 - Color/state mode (`watchMode: "color"`) is available via MCP for css_scrape with a selector and pickMode color or a visual:// box. `user_api` configuration stays Dashboard-only because credentials must not pass through chat/MCP; CSV export stays Dashboard-only (agents format getEvents/getHistoricalDiff data themselves).
@@ -86,11 +87,12 @@ When configured webpage selectors match zero elements, the extension may attempt
 
 ## Boundaries
 
-- Sources are user-supplied. KuroKit is not a crawler or source-discovery engine.
-- Specific public pages, RSS, official APIs, and logged-in pages via the extension are supported. A specific public social page, group, forum, or comment list is a css_scrape target when the user can access it and the platform exposes a stable list/region; all webpage checks use the extension, and login/JS pages need live_tab with the browser open. This is not a platform-wide social listening feed and does not guarantee complete coverage. KuroKit does not provide sentiment, share of voice, reach, influencer ranking, or coordinated-behavior detection.
-- Rank / list position is a single SERP or list watch, in Beta. It is not a multi-keyword, multi-location SEO rank tracker.
+- KuroKit watches only the pages, feeds, and APIs you configure; it is not a crawler or open-web discovery engine. That keeps scope, cost, and noise predictable - pair it with a crawler or search API when you need open-web discovery.
+- Specific public pages, RSS, official APIs, and logged-in pages via the extension are supported, and a specific public social page, group, forum, or comment list is a css_scrape target when the user can access it and the platform exposes a stable list/region. All webpage checks use the extension; login/JS pages need live_tab with the browser open. Coverage depends on what the platform exposes and is not guaranteed. External LLM, agent, or BI enrichment can add sentiment, share of voice, reach, influencer ranking, or coordinated-behavior analysis; these are not native metrics.
+- Rank / list position watches a single SERP or list, in Beta. For multi-keyword or multi-location SEO rank tracking, pair it with an SEO suite.
 - Login-page monitoring needs the extension, permission, and a valid user session; MFA, cookie expiry, site terms, and anti-bot controls can interrupt checks.
 - Topic does not add per-event topic notifications. Delivery stays on each monitor and group. A scheduled watchlist digest is a separate opt-in watchlist report (daily/weekly UTC, email/Telegram, stored history), not a per-event topic alert.
+- KuroKit is a hosted service: the web app, MCP server, and extension are operated for you, with no self-hosted distribution or regional data-residency option today. If self-hosting or data residency is required, choose a self-hosted monitor such as changedetection.io.
 - Plan limits and MCP call allowances are live. Use listPlans and getAccount; do not hardcode them.
 
 ## Client notes
@@ -112,7 +114,7 @@ For n8n, Make, Zapier, or your own service, use a webhook. Add `webhook` to noti
 
 - No tools or 401: create a new token, paste it into the app's settings, reload.
 - "Not in the MCP catalog": choose Add custom / manual remote server, use https://mcp.kurokit.com/mcp in lowercase.
-- Last check blank: open the watched page, click the extension, and make sure This site says Allowed.
+- Last check blank: open the watched page, click the extension, and make sure This site says Allowed. If the browser was closed or the computer slept, checks pause; after reopening with the extension Connected and the site Allowed, the next successful check compares against the last stored baseline and reports the net change (not every intermediate change). RSS and official-API monitors keep running server-side.
 - First check has 0 events: normal; it saves a snapshot. Wait for the second check.
 - n8n/Make/Zapier receives nothing: check Webhook, use the production HTTPS URL, activate the workflow, and return 2xx within 5s. See docs/webhooks.md.
 

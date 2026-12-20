@@ -46,6 +46,8 @@ The browser extension (Chrome or Edge) is what opens the page. Check it on the w
 
 **Connected** only means the extension is signed in. It does not mean the site is allowed.
 
+If you closed the browser or the computer slept, checks pause. When you reopen the browser with the extension Connected and the site Allowed, the next successful check compares the current page with the last stored baseline and reports the net change since then; it does not replay every intermediate change. Use Check now after reopening if you want to verify right away. RSS and official-API monitors keep running server-side without the browser.
+
 ## The first check shows 0 events
 
 That is normal. The first check saves a snapshot. The second check can find a change. Wait 5–10 minutes, then ask for events again.
@@ -56,7 +58,7 @@ Your plan's live-monitor limit is full. Delete an old monitor or move it to the 
 
 ## A page needs a login
 
-KuroKit can watch a page where you are already signed in when the browser extension (Chrome or Edge) is installed and the site is allowed. The AI app does not receive your password or session cookies.
+KuroKit can watch a page where you are already signed in when the browser extension (Chrome or Edge) is installed and the site is allowed. The AI app does not receive your password or session cookies. KuroKit does not bypass logins, MFA, CAPTCHAs, or anti-bot controls. If the session expired or the page shows a CAPTCHA/challenge, open the page, sign back in or complete the challenge, then run Check now.
 
 ## A page is built with JavaScript
 
@@ -64,7 +66,7 @@ Ask your assistant to use the browser-tab render mode and keep the page open in 
 
 ## The assistant cannot find the right part of the page
 
-Use the click-to-select tool on the KuroKit dashboard. If a monitor stays empty, set the watched area there.
+Ask the assistant to call `requestSelectorPick`. It returns a pick link and setup guidance, including Chrome/Edge download links when the extension is not detected. Open the pick link in the same browser where the extension is installed and Connected, allow the site, and click the watched area; then ask the assistant to call `getSelectorPickResult`. The Dashboard click-to-select tool remains available as a fallback, and the pick page shows the install/Connect checklist if the extension is missing.
 
 ## n8n, Make, Zapier, or my webhook receives nothing
 
